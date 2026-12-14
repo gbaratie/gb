@@ -56,9 +56,30 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         sx={{ borderBottom: '1px solid', borderColor: 'divider' }}
       >
         <Toolbar>
-          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-            {siteName}
-          </Typography>
+          <Link
+            href="/"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 12,
+              flexGrow: 1,
+              color: 'inherit',
+              textDecoration: 'none',
+            }}
+          >
+            {/* Logo décoratif : le nom à côté sert d'intitulé au lien. Export statique : pas de next/image. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`${router.basePath}/icons/icon-192.png`}
+              alt=""
+              width={36}
+              height={36}
+              style={{ borderRadius: 8, display: 'block' }}
+            />
+            <Typography variant="h6" component="span">
+              {siteName}
+            </Typography>
+          </Link>
           {isMobile && (
             <IconButton
               color="inherit"
